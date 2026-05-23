@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAVER</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       HEADER  —  logo · search bar · dark toggle
+  ════════════════════════════════════════════ -->
+  <header class="header">
+    <div class="container">
+      <div class="header__inner">
+
+        <!-- Logo -->
+        <a href="/" class="logo" aria-label="네이버 홈">
+          <!-- Naver N mark -->
+          <svg class="logo__svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"
+                  fill="#03C75A"/>
+          </svg>
+          <span class="logo__text">NAVER</span>
+        </a>
+
+        <!-- Search -->
+        <form class="search-form" role="search" id="searchForm">
+          <input
+            type="search"
+            class="search-input"
+            id="searchInput"
+            placeholder="검색어를 입력해 주세요"
+            aria-label="검색어 입력"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <button type="submit" class="search-btn" aria-label="검색">
+            <!-- magnifying glass -->
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.5"
+                 stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </button>
+        </form>
+
+        <!-- Dark-mode toggle -->
+        <button class="dark-toggle" id="darkToggle"
+                aria-label="다크모드 전환" title="테마 변경">
+          <!-- moon (shown in light mode) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor"
+               aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <!-- sun (shown in dark mode) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round"
+               aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1"  x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22"  y1="4.22"  x2="5.64"  y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1"  y1="12" x2="3"  y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22"  y1="19.78" x2="5.64"  y2="18.36"/>
+            <line x1="18.36" y1="5.64"  x2="19.78" y2="4.22"/>
+          </svg>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+       GNB  —  Global Navigation Bar (tab row)
+       data-tab must match a key in NEWS object (main.js)
+  ════════════════════════════════════════════ -->
+  <nav class="gnb" aria-label="글로벌 네비게이션">
+    <div class="container">
+      <ul class="gnb__list" role="tablist" id="gnbList">
+        <li role="presentation">
+          <button class="gnb__item active" role="tab"
+                  aria-selected="true"  data-tab="뉴스">뉴스</button>
+        </li>
+        <li role="presentation">
+          <button class="gnb__item" role="tab"
+                  aria-selected="false" data-tab="연예">연예</button>
+        </li>
+        <li role="presentation">
+          <button class="gnb__item" role="tab"
+                  aria-selected="false" data-tab="스포츠">스포츠</button>
+        </li>
+        <li role="presentation">
+          <button class="gnb__item" role="tab"
+                  aria-selected="false" data-tab="쇼핑">쇼핑</button>
+        </li>
+        <li role="presentation">
+          <button class="gnb__item" role="tab"
+                  aria-selected="false" data-tab="라이프">라이프</button>
+        </li>
+        <li role="presentation">
+          <button class="gnb__item" role="tab"
+                  aria-selected="false" data-tab="웹툰">웹툰</button>
+        </li>
+        <li role="presentation">
+          <button class="gnb__item" role="tab"
+                  aria-selected="false" data-tab="TV">TV</button>
+        </li>
+        <li role="presentation">
+          <button class="gnb__item" role="tab"
+                  aria-selected="false" data-tab="뮤직">뮤직</button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       MAIN  —  news card grid (populated by JS)
+  ════════════════════════════════════════════ -->
+  <main class="main">
+    <div class="container">
+      <div class="news-grid" id="newsGrid" role="tabpanel" aria-label="뉴스 목록">
+        <!-- cards injected by renderCards() in main.js -->
+      </div>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
